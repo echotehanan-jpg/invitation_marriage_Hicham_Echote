@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google" content="notranslate">
-    <title>دعوة زفاف Redouane &amp; Hanane | قصر السفراء</title>
+    <title>دعوة زفاف R &amp; H | قصر السفراء</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -74,6 +74,13 @@
             border: 3px double rgba(184, 139, 53, 0.65);
         }
 
+        .monogram-medallion {
+            position: relative;
+            background: radial-gradient(circle at center, rgba(255, 252, 245, 0.98) 0%, rgba(244, 234, 214, 0.88) 72%, rgba(184, 139, 53, 0.18) 100%);
+            border: 1.5px solid rgba(184, 139, 53, 0.55);
+            box-shadow: 0 10px 25px rgba(138, 98, 30, 0.12), inset 0 0 18px rgba(184, 139, 53, 0.12);
+        }
+
         .gold-divider {
             display: flex;
             align-items: center;
@@ -105,7 +112,7 @@
         <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-creamBg text-sm font-cairo font-semibold">
                 <i class="fa-solid fa-crown text-goldPrimary"></i>
-                <span class="font-monogram text-xl tracking-wider">Redouane &amp; Hanane</span>
+                <span class="font-monogram text-2xl tracking-wider gold-text-gradient">R &amp; H</span>
             </div>
             <button type="button" onclick="downloadInvitation()" class="text-xs sm:text-sm bg-goldPrimary hover:bg-goldDark text-white font-bold px-4 py-1.5 rounded-full transition flex items-center gap-2 shadow-sm cursor-pointer">
                 <i class="fa-solid fa-download"></i>
@@ -160,21 +167,21 @@
                 <i class="fa-solid fa-diamond text-goldPrimary text-xs"></i>
             </div>
 
-            <!-- ترتيب الأسماء: Redouane ثم & ثم Hanane كل واحد في سطر -->
+            <!-- المونوغرام: R ثم & ثم H كل واحد في سطر -->
             <div class="py-3 sm:py-5" dir="ltr">
                 <p dir="rtl" class="text-goldLight font-cairo text-sm sm:text-base mb-5 font-semibold">
                     تتشرف عائلتا العروسين بدعوتكم لحضور حفل زفاف
                 </p>
 
-                <div class="inline-flex flex-col items-center justify-center gap-1 sm:gap-2 px-5 py-4 select-none animate-float">
-                    <span id="display-groom" class="font-monogram text-5xl sm:text-7xl leading-none gold-text-gradient px-1">
-                        Redouane
+                <div class="monogram-medallion inline-flex flex-col items-center justify-center gap-1 sm:gap-2 px-10 py-6 sm:px-14 sm:py-8 rounded-full select-none animate-float">
+                    <span id="display-groom" class="font-monogram text-6xl sm:text-8xl leading-none gold-text-gradient px-2">
+                        R
                     </span>
-                    <span class="font-monogram text-4xl sm:text-6xl leading-none text-[#e8cf96] px-1">
+                    <span class="font-monogram text-4xl sm:text-5xl leading-none text-goldPrimary/85 px-1">
                         &amp;
                     </span>
-                    <span id="display-bride" class="font-monogram text-5xl sm:text-7xl leading-none gold-text-gradient px-1">
-                        Hanane
+                    <span id="display-bride" class="font-monogram text-6xl sm:text-8xl leading-none gold-text-gradient px-2">
+                        H
                     </span>
                 </div>
             </div>
@@ -278,14 +285,14 @@
     <!-- تذييل الصفحة -->
     <footer class="w-full py-6 text-center text-creamBg/70 text-xs sm:text-sm border-t border-goldPrimary/30 bg-emeraldDark/95">
         <p class="font-amiri text-base text-goldLight font-bold mb-1">دامت الأفراح في دياركم عامرة</p>
-        <p><span class="font-monogram text-xl text-goldPrimary">Redouane &amp; Hanane</span> • قصر السفراء - الدار البيضاء</p>
+        <p><span class="font-monogram text-2xl text-goldPrimary">R &amp; H</span> • قصر السفراء - الدار البيضاء</p>
     </footer>
 
     <script>
         const weddingData = {
             guestName: 'الأخ الفاضل هشام الشوط وشقيقه مهدي الشوط',
-            bride: 'Hanane',
-            groom: 'Redouane',
+            bride: 'H',
+            groom: 'R',
             day: 'الجمعة',
             dateText: '1 يناير 2027',
             time: '19:00 مساءً',
@@ -321,7 +328,7 @@
             if (distance < 0) {
                 document.getElementById('countdown-container').innerHTML = `
                     <div class="col-span-4 bg-emeraldDeep border border-goldPrimary rounded-xl p-4 text-goldPrimary font-amiri text-2xl">
-                        ألف مبروك للعروسين <span class="font-monogram text-3xl">Redouane &amp; Hanane</span>!
+                        ألف مبروك للعروسين <span class="font-monogram text-3xl">R &amp; H</span>!
                     </div>
                 `;
                 return;
@@ -345,7 +352,7 @@
             const a = document.createElement('a');
             const safeGuest = weddingData.guestName.replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s+/g, '_');
             a.href = url;
-            a.download = `invitation-${safeGuest || 'redouane-hanane'}.html`;
+            a.download = `invitation-${safeGuest || 'r-h'}.html`;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
